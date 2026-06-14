@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ecommerce-recommendation-super-agent
+  ai:
+    model:
+      chat: ${SPRING_AI_MODEL_CHAT:}
+      embedding: ${SPRING_AI_MODEL_EMBEDDING:}
+      image: ${SPRING_AI_MODEL_IMAGE:}
+      video: ${SPRING_AI_MODEL_VIDEO:}
+      rerank: ${SPRING_AI_MODEL_RERANK:}
+      audio:
+        transcription: ${SPRING_AI_MODEL_AUDIO_TRANSCRIPTION:}
+        speech: ${SPRING_AI_MODEL_AUDIO_SPEECH:}
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      agent:
+        enabled: ${SPRING_AI_DASHSCOPE_AGENT_ENABLED:false}
+      chat:
+        options:
+          model: ${DASHSCOPE_MODEL:qwen-plus}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+recommendation:
+  default-limit: ${RECOMMENDATION_DEFAULT_LIMIT:6}
+  max-limit: ${RECOMMENDATION_MAX_LIMIT:20}
+  ai:
+    enabled: ${RECOMMENDATION_AI_ENABLED:false}
+    timeout: ${RECOMMENDATION_AI_TIMEOUT:5s}
+  agentscope:
+    enabled: ${RECOMMENDATION_AGENTSCOPE_ENABLED:false}
+    base-url: ${AGENTSCOPE_BASE_URL:http://localhost:8081}
+    timeout: ${AGENTSCOPE_TIMEOUT:2s}
